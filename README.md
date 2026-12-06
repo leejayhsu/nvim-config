@@ -25,18 +25,20 @@ version is ≥ 0.11 (distro packages are often older — use the
 
 ### 2. Install external dependencies
 
-These are used by the picker, formatting, and language tooling:
+These are used by the picker, formatting, language tooling, and GitHub integration:
 
 ```sh
 # macOS
-brew install git ripgrep fd stylua node
+brew install git ripgrep fd stylua node gh tree-sitter-cli
 ```
 
 - `git` — required by `vim.pack` to fetch plugins
 - `ripgrep` + `fd` — power the snacks.nvim picker (grep / file finding)
 - `stylua` — Lua formatter used by conform.nvim
 - `node` (`npm`) — needed for the `ts_ls` (JS/TS) language server
-- A C compiler (`gcc`/clang — clang ships with Xcode CLT on macOS) for tree-sitter
+- `gh` — GitHub CLI required by octo.nvim for pull requests and issues
+- `tree-sitter` — CLI used by nvim-treesitter to build parsers (Homebrew formula: `tree-sitter-cli`)
+- A C compiler (`gcc`/clang — clang ships with Xcode CLT on macOS) to compile Tree-sitter parsers
 - Python — only if you edit Python; the `ty` server (Astral) is installed via Mason
 - A [Nerd Font](https://www.nerdfonts.com/) (optional) for icons; if you have one,
   `vim.g.have_nerd_font` is already set in `init.lua`
